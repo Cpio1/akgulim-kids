@@ -47,12 +47,8 @@ export const site = {
   },
 
   documents: {
-    /**
-     * Ссылка на папку с документами (Google Drive, Облако Mail.ru и т.п.).
-     * Пока строка пустая — кнопка «Құжаттарды ашу / Открыть документы» не показывается.
-     * Пример: "https://drive.google.com/drive/folders/XXXXXXXX"
-     */
-    url: "",
+    /** Папка с документами в Облаке Mail.ru (открывается в новой вкладке) */
+    url: "https://cloud.mail.ru/public/7o9j/fzxtW43yV",
   },
 
   /** Цвет и иллюстрации карточек групп (тексты групп — в translations.ts) */

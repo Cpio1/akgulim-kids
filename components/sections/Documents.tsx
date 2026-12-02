@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, FolderOpen, Phone } from "lucide-react";
+import { ExternalLink, FolderOpen } from "lucide-react";
 import { useI18n } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
 import { Daisy } from "@/components/ui/Daisy";
@@ -10,7 +10,6 @@ import { Wave } from "@/components/ui/Wave";
 
 export function Documents() {
   const { t } = useI18n();
-  const url = site.documents.url.trim();
 
   return (
     <section id="documents" aria-labelledby="documents-title" className="section bg-cream">
@@ -41,33 +40,18 @@ export function Documents() {
             </div>
             <div className="text-center sm:text-left">
               <SectionHeading id="documents-title" eyebrow={t.documents.eyebrow} title={t.documents.title} align="left" className="!text-center sm:!text-left" />
-              {url ? (
-                <>
-                  <p className="mt-2 text-ink-soft">{t.documents.text}</p>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary mt-4 px-7 py-3.5 text-[1.05rem] sm:text-lg"
-                  >
-                    <FolderOpen size={22} aria-hidden="true" />
-                    {t.documents.button}
-                    <ExternalLink size={18} aria-hidden="true" />
-                    <span className="sr-only">({t.documents.newTab})</span>
-                  </a>
-                </>
-              ) : (
-                <>
-                  <p className="mt-2 text-ink-soft">{t.documents.emptyText}</p>
-                  <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 text-[0.92rem] font-semibold text-ink-soft sm:justify-start">
-                    {t.documents.emptyCta}:
-                    <a href={site.contacts.phoneHref} className="inline-flex items-center gap-1 font-black text-violet underline decoration-sun decoration-[3px] underline-offset-4">
-                      <Phone size={15} aria-hidden="true" />
-                      {site.contacts.phoneDisplay}
-                    </a>
-                  </p>
-                </>
-              )}
+              <p className="mt-2 text-ink-soft">{t.documents.text}</p>
+              <a
+                href={site.documents.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary mt-4 w-full px-7 py-3.5 text-[1.05rem] sm:w-auto sm:text-lg"
+              >
+                <FolderOpen size={22} aria-hidden="true" />
+                {t.documents.button}
+                <ExternalLink size={18} aria-hidden="true" />
+                <span className="sr-only">({t.documents.newTab})</span>
+              </a>
             </div>
           </div>
         </div>
