@@ -56,13 +56,9 @@ hero: { photo: "/images/main-page.webp" },
 2. В репозитории: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Workflow `.github/workflows/deploy.yml` соберёт сайт и опубликует его (запускается при push в `main` или вручную — Actions → Deploy to GitHub Pages → Run workflow).
 
-`basePath` подставляется автоматически из `actions/configure-pages`:
-- адрес вида `https://<user>.github.io/<repo>/` → префикс `/<repo>`;
-- если в **Settings → Pages → Custom domain** указан свой домен → префикса нет.
+Сайт публикуется на собственном домене https://akgulim-kids.edu.kz/ и собирается без `basePath`. Все пути к файлам из `public/` формируются через `asset()` из `lib/asset.ts`.
 
-Название репозитория нигде в коде не прописано. Все пути к файлам из `public/` формируются через `asset()` из `lib/asset.ts`.
-
-**Свой домен:** укажите его в Settings → Pages → Custom domain и настройте DNS по инструкции GitHub. Файл `CNAME` создавать не нужно: при деплое через Actions домен хранится в настройках репозитория.
+**Свой домен:** укажите его в Settings → Pages → Custom domain и настройте DNS по инструкции GitHub. При деплое через Actions действует домен из настроек репозитория; при смене домена обновите также `public/CNAME` и `NEXT_PUBLIC_SITE_URL` в `.github/workflows/deploy.yml`.
 
 ### Vercel
 Импортируйте репозиторий: настройки по умолчанию подходят, переменные окружения не нужны.

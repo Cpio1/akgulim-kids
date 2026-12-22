@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 /**
- * basePath для GitHub Pages.
- * - Публикация по адресу https://<user>.github.io/<repo>/ → NEXT_PUBLIC_BASE_PATH="/<repo>"
- *   (в GitHub Actions значение подставляется автоматически из actions/configure-pages).
- * - Собственный домен, Vercel или свой хостинг → переменная пустая, префикса нет.
+ * basePath: по умолчанию пустой, сайт открывается с корня домена https://akgulim-kids.edu.kz/.
+ * NEXT_PUBLIC_BASE_PATH нужен только для публикации в подпапке, например "/podpapka".
  */
 const rawBasePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").trim();
 const basePath = rawBasePath && rawBasePath !== "/" ? `/${rawBasePath.replace(/^\/+|\/+$/g, "")}` : "";

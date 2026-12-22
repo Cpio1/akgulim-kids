@@ -28,7 +28,6 @@ jobs:
           cache: npm
 
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -37,10 +36,9 @@ jobs:
       - name: Build static export (out/)
         run: npm run build
         env:
-          # "/<repo>" для адреса https://<user>.github.io/<repo>/
-          # и пустая строка, если в настройках Pages подключён собственный домен.
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Сайт открывается с корня собственного домена (public/CNAME), префикс репозитория не нужен.
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://akgulim-kids.edu.kz
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
