@@ -205,7 +205,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
       aria-labelledby="gallery-title"
       className="section section--screen on-violet bg-[linear-gradient(160deg,#8b5fe0_0%,#7447cf_55%,#6a3fc4_100%)]"
     >
-      <Wave color="#fff0f6" variant={2} />
+      <Wave color="#e9f9ec" variant={2} />
       <div className="deco-layer">
         <div className="dots-bg-light absolute inset-0" />
         <div className="absolute -left-20 top-1/3 h-72 w-72 rounded-full bg-pink/40 blur-3xl" />

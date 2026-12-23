@@ -14,6 +14,7 @@ const NAV_ICONS: Record<SectionId, string> = {
   groups: "balloon",
   nutrition: "red-apple",
   clubs: "ballet-shoes",
+  parents: "pink-heart",
   gallery: "camera-with-flash",
   documents: "open-file-folder",
   contacts: "telephone-receiver",

@@ -355,6 +355,12 @@ img {
     opacity: 1;
   }
 }
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 @keyframes zoom-in {
   from {
     opacity: 0;
@@ -391,6 +397,10 @@ img {
 }
 .anim-twinkle {
   animation: twinkle 2.8s ease-in-out infinite;
+}
+/* Появление содержимого вкладки */
+.anim-panel {
+  animation: panel-in 0.25s ease-out;
 }
 .delay-1 {
   animation-delay: -1.2s;

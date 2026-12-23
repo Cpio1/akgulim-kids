@@ -7,6 +7,7 @@ import { About } from "@/components/sections/About";
 import { Groups } from "@/components/sections/Groups";
 import { Nutrition } from "@/components/sections/Nutrition";
 import { Clubs } from "@/components/sections/Clubs";
+import { ParentsSection } from "@/components/sections/ParentsSection";
 import { Gallery } from "@/components/sections/Gallery";
 import { Documents } from "@/components/sections/Documents";
 import { Contacts } from "@/components/sections/Contacts";
@@ -25,6 +26,7 @@ export default function Home() {
         <Groups />
         <Nutrition />
         <Clubs />
+        <ParentsSection />
         <Gallery photos={photos} />
         <Documents />
         <Contacts />

@@ -74,7 +74,7 @@ hero: { photo: "/images/main-page.webp" },
 ```
 app/                  layout, page, глобальные стили, локальные шрифты, favicon, OG-картинка
 components/layout/    шапка, переключатель языка, подвал
-components/sections/  разделы: Hero, About, Groups, Nutrition, Clubs, Gallery, Documents, Contacts
+components/sections/  разделы: Hero, About, Groups, Nutrition, Clubs, ParentsSection, Gallery, Documents, Contacts
 components/ui/        ромашка-логотип, волны, декор, lightbox, карусель
 data/                 site.ts (данные), translations.ts (тексты KZ/RU), gallery.ts
 lib/                  asset.ts (basePath), gallery.ts (чтение папки галереи при сборке)
