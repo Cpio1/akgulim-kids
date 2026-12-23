@@ -23,7 +23,8 @@ npm start          # локальный просмотр готовой папк
 | Реальная фотография для главного экрана | `data/site.ts` → `hero.photo` |
 | Цвета и картинки карточек групп и питания | `data/site.ts` → `groups`, `meals` |
 | **Все тексты** (названия групп, приёмов пищи, кружков и т.д.) на двух языках | `data/translations.ts` |
-| Подписи к фото галереи | `data/gallery.ts` |
+| Фото разделов «О нас» и «Хореография» | `data/site.ts` → `about.photo`, `clubs.photo` |
+| Подписи к фото галереи и точка фокуса кадра | `data/gallery.ts` |
 
 ### Документы
 Укажите ссылку в `data/site.ts`:
@@ -47,7 +48,7 @@ documents: { url: "https://drive.google.com/drive/folders/..." },
 hero: { photo: "/images/main-page.webp" },
 ```
 
-Фото появится в органической рамке вместо мультяшной композиции.
+Фото появится в рамке вместо мультяшной композиции.
 
 ## Публикация
 
@@ -77,7 +78,7 @@ components/sections/  разделы: Hero, About, Groups, Nutrition, Clubs, Gal
 components/ui/        ромашка-логотип, волны, декор, lightbox, карусель
 data/                 site.ts (данные), translations.ts (тексты KZ/RU), gallery.ts
 lib/                  asset.ts (basePath), gallery.ts (чтение папки галереи при сборке)
-public/images/        decorations/ (иллюстрации), gallery/ (будущие фото)
+public/images/        decorations/ (иллюстрации), main-page*.webp (главная и «О нас»), gallery/ (фото сада)
 public/fonts/         Nunito, Caveat (woff2, с полной поддержкой казахской кириллицы)
 ```
 

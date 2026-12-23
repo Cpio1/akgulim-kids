@@ -146,6 +146,7 @@ function PhotoCarousel({ photos }: { photos: GalleryPhoto[] }) {
                 height={600}
                 loading="lazy"
                 decoding="async"
+                style={p.focus ? { objectPosition: p.focus } : undefined}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-violet opacity-90 shadow transition-opacity group-hover:opacity-100">
@@ -162,11 +163,11 @@ function PhotoCarousel({ photos }: { photos: GalleryPhoto[] }) {
           onClick={() => goToPage(page - 1)}
           disabled={page === 0}
           aria-label={t.gallery.prev}
-          className="grid h-11 w-11 place-items-center rounded-full bg-white text-violet shadow-[0_4px_0_rgba(0,0,0,.15)] transition disabled:opacity-40"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-violet shadow-[0_4px_0_rgba(0,0,0,.15)] transition disabled:opacity-40"
         >
           <ChevronLeft size={22} aria-hidden="true" />
         </button>
-        {pages <= 10 ? (
+        {pages <= 6 ? (
           <Dots count={pages} active={page} onSelect={goToPage} label={(i) => `${t.gallery.slide} ${i + 1}`} tone="violet" />
         ) : (
           <span className="min-w-16 text-center font-black text-white" aria-live="polite">
@@ -178,7 +179,7 @@ function PhotoCarousel({ photos }: { photos: GalleryPhoto[] }) {
           onClick={() => goToPage(page + 1)}
           disabled={page >= pages - 1}
           aria-label={t.gallery.next}
-          className="grid h-11 w-11 place-items-center rounded-full bg-white text-violet shadow-[0_4px_0_rgba(0,0,0,.15)] transition disabled:opacity-40"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-violet shadow-[0_4px_0_rgba(0,0,0,.15)] transition disabled:opacity-40"
         >
           <ChevronRight size={22} aria-hidden="true" />
         </button>

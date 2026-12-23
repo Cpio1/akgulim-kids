@@ -60,7 +60,7 @@ export function Nutrition() {
                 </span>
                 {/* «Тарелка» с мультяшной едой */}
                 <div
-                  className={`relative grid aspect-square w-[min(66%,clamp(70px,12.5svh,140px))] lg:w-[min(74%,clamp(110px,22svh,190px))] place-items-center rounded-full border-[3px] border-dashed bg-white shadow-[inset_0_-8px_16px_rgba(57,38,83,.08),0_10px_20px_-12px_rgba(57,38,83,.5)] ${c.rim}`}
+                  className={`relative grid aspect-square w-[min(66%,clamp(70px,12.5svh,140px))] short:w-[62px] lg:w-[min(74%,clamp(110px,22svh,190px))] place-items-center rounded-full border-[3px] border-dashed bg-white shadow-[inset_0_-8px_16px_rgba(57,38,83,.08),0_10px_20px_-12px_rgba(57,38,83,.5)] ${c.rim}`}
                 >
                   <Illustration name={main} alt={`${t.nutrition.imageAlt}: ${m.name}`} size={256} className="w-[58%] drop-shadow-[0_8px_10px_rgba(57,38,83,.2)]" />
                   <Deco name={side} size={128} className="-right-[6%] bottom-[2%] w-[34%] anim-float" />
@@ -75,7 +75,7 @@ export function Nutrition() {
           })}
         </ol>
 
-        <p data-reveal className="mx-auto mt-4 flex max-w-xl items-center justify-center gap-2 rounded-full bg-white/80 px-4 py-2 text-center text-[0.84rem] font-semibold text-ink-soft shadow-[0_8px_20px_-16px_rgba(57,38,83,.6)] sm:text-[0.9rem] lg:mt-[clamp(18px,3.5svh,36px)]">
+        <p data-reveal className="mx-auto mt-4 short:mt-2.5 flex max-w-xl items-center justify-center gap-2 rounded-full bg-white/80 px-4 py-2 text-center text-[0.84rem] font-semibold text-ink-soft shadow-[0_8px_20px_-16px_rgba(57,38,83,.6)] sm:text-[0.9rem] lg:mt-[clamp(18px,3.5svh,36px)]">
           <Info size={17} className="shrink-0 text-violet" aria-hidden="true" />
           {t.nutrition.note}
         </p>

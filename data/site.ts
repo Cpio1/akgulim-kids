@@ -37,13 +37,18 @@ export const site = {
   },
 
   hero: {
-    /**
-     * Реальная фотография для главного экрана.
-     * Положите файл, например, в public/images/main-page.webp и укажите здесь:
-     *   photo: "/images/main-page.webp"
-     * Пока значение null — показывается мультяшная композиция «Цветочная поляна».
-     */
-    photo: null as string | null,
+    /** Фотография главного экрана (null — показать рисованную композицию «Цветочная поляна») */
+    photo: "/images/main-page.webp" as string | null,
+  },
+
+  about: {
+    /** Фотография раздела «О нас» */
+    photo: "/images/main-page2.webp",
+  },
+
+  clubs: {
+    /** Фотография раздела «Хореография» */
+    photo: "/images/gallery/image1.webp",
   },
 
   documents: {

@@ -6,6 +6,9 @@
    Тёмная тема полностью отключена: только светлая схема.
    ───────────────────────────────────────────── */
 
+/* Невысокие мобильные экраны (те же условия, что у .hide-short) */
+@custom-variant short (@media (max-width: 1023.98px) and (max-height: 700px));
+
 @theme {
   --color-violet: #8054d8;
   --color-violet-deep: #5f3bb5;
@@ -45,6 +48,14 @@
 @media (max-width: 1023.98px) {
   :root {
     --section-pad: clamp(14px, 2.4svh, 32px);
+  }
+}
+
+/* Невысокие телефоны (например, 360×640): компактнее отступы, чтобы секции помещались в экран */
+@media (max-width: 1023.98px) and (max-height: 700px) {
+  :root {
+    --section-pad: 9px;
+    --wave-h: 14px;
   }
 }
 
@@ -168,6 +179,11 @@ img {
   letter-spacing: -0.015em;
   line-height: 1.15;
   font-size: clamp(1.55rem, 0.9rem + 1.6vw + 0.9svh, 2.7rem);
+}
+@media (max-width: 1023.98px) and (max-height: 700px) {
+  .h-section {
+    font-size: 1.45rem;
+  }
 }
 .text-hand {
   font-family: var(--font-hand);

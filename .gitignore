@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# исходники фотографий (на сайт идут WebP-версии из public/images)
+/photos-original/

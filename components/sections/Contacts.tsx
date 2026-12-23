@@ -45,7 +45,7 @@ export function Contacts() {
         <Daisy size={22} className="absolute right-[4%] top-[12%] anim-sway delay-1" />
       </div>
 
-      <div className="container-x relative grid items-center gap-5 lg:grid-cols-[1.08fr_1fr] lg:gap-12 xl:gap-16">
+      <div className="container-x relative grid items-center gap-5 short:gap-2.5 lg:grid-cols-[1.08fr_1fr] lg:gap-12 xl:gap-16">
         <div>
           <SectionHeading
             id="contacts-title"
@@ -75,7 +75,7 @@ export function Contacts() {
                 </>
               );
               const cls =
-                "flex h-full items-center gap-2.5 rounded-[1.2rem] bg-white/85 p-1.5 pr-3 lg:gap-3 lg:rounded-[1.4rem] lg:p-2 shadow-[0_10px_24px_-20px_rgba(57,38,83,.8)] ring-2 ring-white";
+                "flex h-full items-center gap-2.5 rounded-[1.2rem] bg-white/85 p-1.5 short:py-0.5 pr-3 lg:gap-3 lg:rounded-[1.4rem] lg:p-2 shadow-[0_10px_24px_-20px_rgba(57,38,83,.8)] ring-2 ring-white";
               return (
                 <li key={i} data-reveal style={{ transitionDelay: `${i * 60}ms` }} className={r.half ? "" : "col-span-2 lg:col-span-1"}>
                   {r.href ? (
@@ -104,7 +104,7 @@ export function Contacts() {
               <Illustration name="house-with-garden" alt="" size={256} className="absolute left-1/2 top-1/2 w-[52%] -translate-x-1/2 -translate-y-1/2" />
             </div>
           </div>
-          <div className="on-violet relative overflow-hidden rounded-[2.6rem_2.6rem_2.6rem_1rem] bg-[linear-gradient(150deg,#9064e3,#6a3fc4)] px-3.5 pb-4 pt-4 text-center shadow-[0_30px_60px_-30px_rgba(95,59,181,.9)] ring-4 ring-white sm:px-6 lg:px-7 lg:pb-7 lg:pt-[5.5rem]">
+          <div className="on-violet relative overflow-hidden rounded-[2.6rem_2.6rem_2.6rem_1rem] bg-[linear-gradient(150deg,#9064e3,#6a3fc4)] px-3.5 pb-4 pt-4 short:pb-3 short:pt-2.5 text-center shadow-[0_30px_60px_-30px_rgba(95,59,181,.9)] ring-4 ring-white sm:px-6 lg:px-7 lg:pb-7 lg:pt-[5.5rem]">
             <div className="dots-bg-light pointer-events-none absolute inset-0" aria-hidden="true" />
             <Deco name="butterfly" size={96} className="anim-flutter left-4 top-4 w-9 lg:w-11" />
             <Deco name="honeybee" size={96} className="anim-flutter delay-2 right-4 top-6 w-8 lg:w-10" />
@@ -112,7 +112,7 @@ export function Contacts() {
             <p className="relative mt-1 hidden text-[0.92rem] font-bold text-white/90 lg:block">
               {c.hours} · {t.contacts.addressShort}
             </p>
-            <div className="relative mt-3 grid grid-cols-2 gap-2 lg:mt-4 lg:gap-3">
+            <div className="relative mt-3 short:mt-1.5 grid grid-cols-2 gap-2 lg:mt-4 lg:gap-3">
               {actions.map((a, i) => (
                 <a
                   key={i}

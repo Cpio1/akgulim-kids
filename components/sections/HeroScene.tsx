@@ -1,20 +1,14 @@
 import type { CSSProperties } from "react";
 import { Daisy } from "@/components/ui/Daisy";
 import { Deco } from "@/components/ui/Deco";
-import { deco } from "@/lib/asset";
 
-/**
- * Ребёнок-цветок: голова мультяшного персонажа (Fluent Emoji) в центре белой ромашки.
- * Иллюстрирует девиз «Әр бала — өмірдің гүлі!».
- */
-export function FlowerKid({
-  face,
+/** Высокая белая ромашка на стебле с листочком — обычный декоративный цветок */
+function TallDaisy({
   className = "",
   style,
   stemColor = "#5dbb6c",
   leaf = "left",
 }: {
-  face: "girl" | "boy" | "child";
   className?: string;
   style?: CSSProperties;
   stemColor?: string;
@@ -24,11 +18,7 @@ export function FlowerKid({
     <div className={`absolute ${className}`} style={style} aria-hidden="true">
       <div className="anim-sway relative" style={{ animationDuration: "6s" }}>
         <div className="relative aspect-square w-full drop-shadow-[0_10px_14px_rgba(95,59,181,.28)]">
-          <Daisy size="100%" petals={14} hollow className="absolute inset-0" stroke="#d6c2fb" />
-          <span className="absolute left-1/2 top-1/2 grid aspect-square w-[50%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-sun ring-4 ring-white/70">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={deco(face)} alt="" width={256} height={256} className="w-[92%]" draggable={false} />
-          </span>
+          <Daisy size="100%" petals={14} className="absolute inset-0" stroke="#d6c2fb" />
         </div>
         <svg viewBox="0 0 100 90" className="-mt-[6%] block w-full" aria-hidden="true">
           <path d="M50 0 C48 30 54 55 50 90" stroke={stemColor} strokeWidth="5" fill="none" strokeLinecap="round" />
@@ -82,12 +72,12 @@ export function HeroSceneDesktop({ alt }: { alt: string }) {
       />
 
       <Deco name="rainbow" size={256} eager className="left-[1%] top-[2%] w-[30%] anim-float-slow" />
-      <Deco name="sun-with-face" size={256} eager className="right-[2%] top-[-2%] w-[21%] anim-float" />
+      <Deco name="sun-behind-small-cloud" size={256} eager className="right-[2%] top-[-2%] w-[21%] anim-float" />
       <Deco name="cloud" size={256} eager className="left-[31%] top-[6%] w-[18%] anim-drift" />
       <Deco name="cloud" size={256} eager className="right-[22%] top-[22%] w-[12%] anim-drift delay-2" />
 
-      <FlowerKid face="girl" className="left-[13%] top-[26%] w-[33%]" leaf="left" />
-      <FlowerKid face="boy" className="right-[12%] top-[33%] w-[30%]" leaf="right" stemColor="#4fae60" />
+      <TallDaisy className="left-[13%] top-[26%] w-[33%]" leaf="left" />
+      <TallDaisy className="right-[12%] top-[33%] w-[30%]" leaf="right" stemColor="#4fae60" />
 
       <Deco name="butterfly" size={256} eager className="left-[4%] top-[38%] w-[11%] anim-flutter" />
       <Deco name="butterfly" size={256} eager className="right-[3%] top-[54%] w-[9%] anim-flutter delay-2" />
@@ -119,10 +109,10 @@ export function HeroSceneMobile({ alt }: { alt: string }) {
         <Meadow id="meadow-m" className="h-[42%]" />
       </div>
       <Deco name="rainbow" size={256} eager className="left-[3%] top-[0%] w-[20%]" />
-      <Deco name="sun-with-face" size={256} eager className="right-[3%] top-[-4%] w-[16%] anim-float" />
+      <Deco name="sun-behind-small-cloud" size={256} eager className="right-[3%] top-[-4%] w-[16%] anim-float" />
       <Deco name="cloud" size={256} eager className="left-[38%] top-[4%] w-[14%] anim-drift" />
-      <FlowerKid face="girl" className="left-[22%] top-[14%] w-[24%]" leaf="left" />
-      <FlowerKid face="boy" className="right-[22%] top-[20%] w-[22%]" leaf="right" stemColor="#4fae60" />
+      <TallDaisy className="left-[22%] top-[14%] w-[24%]" leaf="left" />
+      <TallDaisy className="right-[22%] top-[20%] w-[22%]" leaf="right" stemColor="#4fae60" />
       <Deco name="butterfly" size={256} eager className="left-[6%] top-[42%] w-[11%] anim-flutter" />
       <Deco name="honeybee" size={256} eager className="right-[7%] top-[40%] w-[9%] anim-flutter delay-2" />
       <Deco name="tulip" size={256} eager className="bottom-[0%] left-[3%] w-[12%] anim-sway" />
@@ -135,25 +125,28 @@ export function HeroSceneMobile({ alt }: { alt: string }) {
 }
 
 /**
- * Органическая рамка для реальной фотографии main-page.
- * Включается, когда в data/site.ts задан hero.photo.
+ * Рамка для реальной фотографии main-page (data/site.ts → hero.photo).
+ * Пропорции 4:3 совпадают с исходником: снимок виден целиком.
  */
 export function HeroPhotoFrame({ src, alt, compact = false }: { src: string; alt: string; compact?: boolean }) {
+  const shape = compact
+    ? "rounded-[2.4rem_1.6rem_2.4rem_1.6rem]"
+    : "rounded-[4.5rem_2.6rem_4.5rem_2.6rem]";
   return (
     <div
-      className={`relative mx-auto w-full select-none ${compact ? "aspect-[16/10]" : "aspect-[1/0.9]"}`}
-      style={compact ? { maxWidth: "calc(clamp(130px, 27svh, 300px) * 16 / 10)" } : undefined}
+      className="relative mx-auto w-full select-none"
+      style={compact ? { maxWidth: "calc(clamp(120px, 45svh - 148px, 340px) * 4 / 3)" } : undefined}
     >
-      <div className="blob-1 absolute inset-[4%_0%_0%_2%] border-[3px] border-dashed border-violet/35" aria-hidden="true" />
-      <div className="blob-1 absolute inset-[7%_3%_3%_5%] overflow-hidden bg-lilac shadow-[0_0_0_8px_#fff,0_30px_60px_-28px_rgba(95,59,181,.6)]">
+      <div className={`${shape} absolute inset-[-1%_-2%_-3%_-1%] rotate-1 border-[3px] border-dashed border-violet/35`} aria-hidden="true" />
+      <div className={`${shape} relative overflow-hidden border-[5px] border-white bg-lilac shadow-[0_30px_60px_-28px_rgba(95,59,181,.6)] lg:border-8`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} className="h-full w-full object-cover" width={1200} height={1080} fetchPriority="high" />
+        <img src={src} alt={alt} className="block aspect-[4/3] h-auto w-full object-cover" width={1280} height={960} fetchPriority="high" />
       </div>
-      <Deco name="sun-with-face" size={256} eager className="right-[0%] top-[-3%] w-[17%] anim-float" />
-      <Deco name="butterfly" size={256} eager className="left-[-2%] top-[30%] w-[11%] anim-flutter" />
-      <Deco name="tulip" size={256} eager className="bottom-[-2%] left-[4%] w-[13%] anim-sway" />
-      <Deco name="hibiscus" size={256} eager className="bottom-[-1%] right-[4%] w-[12%] anim-sway delay-2" />
-      <Daisy size="10%" className="absolute bottom-[4%] left-[16%] anim-sway delay-1" />
+      <Deco name="sun-behind-small-cloud" size={256} eager className="right-[-2%] top-[-6%] w-[16%] anim-float" />
+      <Deco name="butterfly" size={256} eager className="left-[-4%] top-[26%] w-[11%] anim-flutter" />
+      <Deco name="tulip" size={256} eager className="bottom-[-5%] left-[-3%] w-[13%] anim-sway" />
+      <Deco name="hibiscus" size={256} eager className="bottom-[-5%] right-[-2%] w-[13%] anim-sway delay-2" />
+      <Daisy size="9%" className="absolute bottom-[-4%] left-[9%] anim-sway delay-1" />
     </div>
   );
 }

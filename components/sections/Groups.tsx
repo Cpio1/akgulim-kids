@@ -47,7 +47,7 @@ function GroupCard({ index, name, text }: { index: number; name: string; text: s
   const [hero, flower, bug] = g.images;
   return (
     <article
-      className={`lift relative flex h-full flex-col items-center px-4 pb-5 pt-[clamp(76px,11svh,118px)] text-center shadow-[0_22px_40px_-26px_rgba(57,38,83,.7)] ring-4 ring-white ${th.card} ${th.shape}`}
+      className={`lift relative flex h-full flex-col items-center px-4 pb-5 short:pb-3 pt-[clamp(76px,11svh,118px)] text-center shadow-[0_22px_40px_-26px_rgba(57,38,83,.7)] ring-4 ring-white ${th.card} ${th.shape}`}
     >
       {/* Цветок с персонажем, «вырастающий» из карточки */}
       <div className="absolute left-1/2 top-0 w-[clamp(128px,19svh,190px)] -translate-x-1/2 -translate-y-[42%]" aria-hidden="true">
@@ -101,9 +101,9 @@ export function Groups() {
 
       <div className="container-x relative">
         <SectionHeading id="groups-title" eyebrow={t.groups.eyebrow} title={t.groups.title} />
-        <div data-reveal className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+        <div data-reveal className="mt-2.5 short:mt-1 flex flex-wrap items-center justify-center gap-2 short:gap-1">
           <span className="text-[0.95rem] font-bold text-ink-soft">{t.groups.text}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3.5 py-1.5 text-[0.92rem] font-black text-ink shadow-[0_4px_0_#e9b81f]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3.5 py-1.5 short:py-1 text-[0.92rem] font-black text-ink shadow-[0_4px_0_#e9b81f]">
             <Deco name="child" size={48} className="!static w-5" />
             {t.groups.ageBadge}
           </span>
@@ -133,7 +133,7 @@ export function Groups() {
           <p className="sr-only">{t.groups.swipeHint}</p>
         </div>
 
-        <p data-reveal className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[0.9rem] font-semibold text-ink-soft lg:mt-[clamp(16px,3svh,32px)]">
+        <p data-reveal className="mt-3 short:mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[0.9rem] font-semibold text-ink-soft lg:mt-[clamp(16px,3svh,32px)]">
           {t.groups.note}
           <a href={site.contacts.phoneHref} className="inline-flex items-center gap-1.5 font-black text-violet underline decoration-sun decoration-[3px] underline-offset-4 hover:text-violet-deep">
             <Phone size={16} aria-hidden="true" />

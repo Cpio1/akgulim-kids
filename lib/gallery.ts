@@ -23,5 +23,6 @@ export function getGalleryPhotos(): GalleryPhoto[] {
       file,
       src: `/images/gallery/${encodeURIComponent(file)}`,
       caption: galleryConfig.captions[file],
+      focus: galleryConfig.focus[file],
     }));
 }
