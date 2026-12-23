@@ -8,8 +8,13 @@ const phoneDigits = "77053100407";
 const email = "kymbat.daiyr77@mail.ru";
 const instagramHandle = "akgulim_bobekzhai_balabaksha";
 
-/** Адрес для поиска на карте (без выдуманных координат — только поиск по адресу). */
-const mapQuery = "Түрген ауылы, Мосягина көшесі, 41, Еңбекшіқазақ ауданы";
+/**
+ * Поиск адреса в 2ГИС: карточки детского сада там пока нет.
+ * Написание — как в справочнике 2ГИС («Тургень», «Масягина»), иначе улица не находится.
+ * Когда карточка появится, замените ссылки в mapHref на неё (https://2gis.kz/almaty/firm/…).
+ * Ссылки 2gis.kz на телефоне открываются в приложении 2ГИС, если оно установлено.
+ */
+const mapQuery = encodeURIComponent("Тургень улица Масягина 41");
 
 export const site = {
   /** Адрес опубликованного сайта (для Open Graph). Задаётся переменной NEXT_PUBLIC_SITE_URL. */
@@ -25,7 +30,10 @@ export const site = {
     emailHref: `mailto:${email}`,
     instagramHandle: `@${instagramHandle}`,
     instagramHref: `https://www.instagram.com/${instagramHandle}/`,
-    mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`,
+    mapHref: {
+      kk: `https://2gis.kz/kk/almaty/search/${mapQuery}`,
+      ru: `https://2gis.kz/almaty/search/${mapQuery}`,
+    },
     hours: "07:30–18:00",
   },
 
@@ -58,9 +66,9 @@ export const site = {
 
   /** Цвет и иллюстрации карточек групп (тексты групп — в translations.ts) */
   groups: [
-    { theme: "lilac", images: ["rabbit", "blossom", "butterfly"] },
+    { theme: "lilac", images: ["teddy-bear", "blossom", "butterfly"] },
     { theme: "sun", images: ["baby-chick", "sunflower", "honeybee"] },
-    { theme: "pink", images: ["teddy-bear", "tulip", "lady-beetle"] },
+    { theme: "pink", images: ["foal", "tulip", "lady-beetle"] },
   ] as const,
 
   /** Иллюстрации карточек питания (названия приёмов пищи — в translations.ts) */

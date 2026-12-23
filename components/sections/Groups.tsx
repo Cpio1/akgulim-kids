@@ -41,7 +41,7 @@ const THEMES: Record<Theme, { card: string; num: string; petal: string; stroke: 
   },
 };
 
-function GroupCard({ index, name, text }: { index: number; name: string; text: string }) {
+function GroupCard({ index, type, name, text }: { index: number; type: string; name: string; text: string }) {
   const g = site.groups[index];
   const th = THEMES[g.theme];
   const [hero, flower, bug] = g.images;
@@ -67,7 +67,13 @@ function GroupCard({ index, name, text }: { index: number; name: string; text: s
         {index + 1}
       </span>
 
-      <h3 className="title-display relative text-[clamp(1.35rem,1rem+1.2svh,1.9rem)] text-ink">{name}</h3>
+      <h3 className="title-display relative text-[clamp(1.35rem,1rem+1.2svh,1.9rem)] text-ink">
+        <span className="block font-sans text-[0.92rem] font-extrabold leading-snug text-ink-soft">
+          {type}
+          <span className="sr-only"> — </span>
+        </span>
+        {name}
+      </h3>
       <p className="relative mt-1.5 max-w-[16rem] text-[0.92rem] leading-snug text-ink-soft lg:text-[clamp(0.92rem,0.8rem+0.3svh,1.02rem)]">
         {text}
       </p>
@@ -124,12 +130,12 @@ export function Groups() {
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${items.length}`}
             >
-              <GroupCard index={i} name={g.name} text={g.text} />
+              <GroupCard index={i} type={g.type} name={g.name} text={g.text} />
             </li>
           ))}
         </ul>
         <div className="lg:hidden">
-          <Dots count={items.length} active={index} onSelect={scrollTo} label={(i) => `${t.groups.showGroup}: ${items[i].name}`} />
+          <Dots count={items.length} active={index} onSelect={scrollTo} label={(i) => `${t.groups.showGroup}: ${items[i].type} — ${items[i].name}`} />
           <p className="sr-only">{t.groups.swipeHint}</p>
         </div>
 

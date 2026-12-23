@@ -10,7 +10,7 @@ import { InstagramIcon } from "@/components/ui/BrandIcons";
 import { Wave } from "@/components/ui/Wave";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const year = new Date().getFullYear();
   const c = site.contacts;
 
@@ -37,7 +37,10 @@ export function Footer() {
             <p className="mt-3 max-w-sm text-[0.9rem] font-semibold text-white/85">{t.brand.fullName}</p>
             <p className="mt-2 flex max-w-sm items-start gap-2 text-[0.88rem] text-white/80">
               <MapPin size={16} className="mt-0.5 shrink-0 text-sun" aria-hidden="true" />
-              {t.contacts.addressValue}
+              <a href={c.mapHref[lang]} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-sun">
+                {t.contacts.addressValue}
+                <span className="sr-only"> ({t.contacts.newTab})</span>
+              </a>
             </p>
           </div>
 

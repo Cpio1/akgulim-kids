@@ -10,11 +10,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Wave } from "@/components/ui/Wave";
 
 export function Contacts() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const c = site.contacts;
+  const mapHref = c.mapHref[lang];
 
   const rows = [
-    { icon: "round-pushpin", tone: "bg-pink-soft", label: t.contacts.address, value: t.contacts.addressValue, href: c.mapHref, external: true },
+    { icon: "round-pushpin", tone: "bg-pink-soft", label: t.contacts.address, value: t.contacts.addressValue, href: mapHref, external: true },
     { icon: "telephone-receiver", tone: "bg-lilac", label: t.contacts.phone, value: c.phoneDisplay, href: c.phoneHref, half: true },
     { icon: "alarm-clock", tone: "bg-mint-soft", label: t.contacts.hours, value: c.hours, half: true },
     { icon: "envelope", tone: "bg-sun-soft", label: t.contacts.email, value: c.email, href: c.emailHref },
@@ -26,7 +27,7 @@ export function Contacts() {
     { label: t.contacts.actions.whatsapp, href: c.whatsappHref, icon: <WhatsAppIcon size={20} />, cls: "bg-[#25d366] text-ink shadow-[0_5px_0_#159c4a]", external: true },
     { label: t.contacts.actions.instagram, href: c.instagramHref, icon: <InstagramIcon size={20} />, cls: "bg-[linear-gradient(45deg,#ffd84d,#f58db5_45%,#b660e0)] text-ink shadow-[0_5px_0_#9a4cc4]", external: true },
     { label: t.contacts.actions.email, href: c.emailHref, icon: <Mail size={19} aria-hidden="true" />, cls: "btn-white" },
-    { label: t.contacts.actions.map, href: c.mapHref, icon: <MapPin size={19} aria-hidden="true" />, cls: "btn-white col-span-2", external: true },
+    { label: t.contacts.actions.map, href: mapHref, icon: <MapPin size={19} aria-hidden="true" />, cls: "btn-white col-span-2", external: true },
   ];
 
   return (
@@ -110,7 +111,11 @@ export function Contacts() {
             <Deco name="honeybee" size={96} className="anim-flutter delay-2 right-4 top-6 w-8 lg:w-10" />
             <p className="text-hand relative text-[1.4rem] leading-none text-sun lg:text-[1.8rem]">{t.contacts.actionsTitle}</p>
             <p className="relative mt-1 hidden text-[0.92rem] font-bold text-white/90 lg:block">
-              {c.hours} · {t.contacts.addressShort}
+              {c.hours} ·{" "}
+              <a href={mapHref} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-sun">
+                {t.contacts.addressShort}
+                <span className="sr-only"> ({t.contacts.newTab})</span>
+              </a>
             </p>
             <div className="relative mt-3 short:mt-1.5 grid grid-cols-2 gap-2 lg:mt-4 lg:gap-3">
               {actions.map((a, i) => (

@@ -89,6 +89,6 @@ public/fonts/         Nunito, Caveat (woff2, с полной поддержко�
 - Анимации отключаются при `prefers-reduced-motion`.
 
 ## Лицензии материалов
-- Иллюстрации: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (3D), лицензия MIT. Текст лицензии: `public/images/decorations/LICENSE-fluentui-emoji.txt`. Ромашки, волны и холмы — простые векторные формы, нарисованные в коде.
+- Иллюстрации: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (3D), лицензия MIT. Жеребёнок (`foal.webp`) нарисован отдельно для сайта. Текст лицензии: `public/images/decorations/LICENSE-fluentui-emoji.txt`. Ромашки, волны и холмы — простые векторные формы, нарисованные в коде.
 - Шрифты: Nunito и Caveat, SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`).
 - Иллюстрации не являются фотографиями детского сада.
